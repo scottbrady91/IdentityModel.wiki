@@ -5,3 +5,10 @@ To read more about Branca tokens, check out:
 - [Alternatives to JWTs](https://www.scottbrady91.com/JOSE/Alternatives-to-JWTs)
 - [Replacing JWTs with Branca and PASETO in .NET Core](https://www.scottbrady91.com/C-Sharp/Replacing-JWTs-with-Branca-and-PASETO-in-dotnet-Core)
 
+## Basic Usage
+
+TODO
+
+## JWT Style Usage
+
+TODO
