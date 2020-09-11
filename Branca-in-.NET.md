@@ -35,4 +35,29 @@ BrancaToken decryptToken = handler.DecryptToken(token, key);
 
 ## JWT Style Usage
 
-TODO
+```
+var handler = new BrancaTokenHandler();
+var key = Encoding.UTF8.GetBytes("supersecretkeyyoushouldnotcommit");
+
+string token = handler.CreateToken(new SecurityTokenDescriptor
+{
+    Issuer = "me",
+    Audience = "you",
+    Expires = DateTime.UtcNow.AddMinutes(5),
+    NotBefore = DateTime.UtcNow,
+    Claims = new Dictionary<string, object> {{"sub", "123"}},
+    EncryptingCredentials = new EncryptingCredentials(
+        new SymmetricSecurityKey(key), ExtendedSecurityAlgorithms.XChaCha20Poly1305)
+});
+```
+
+```
+ClaimsPrincipal principal = handler.ValidateToken(
+    token,
+    new TokenValidationParameters
+    {
+        ValidIssuer = "me",
+        ValidAudience = "you",
+        TokenDecryptionKey = new SymmetricSecurityKey(key)
+    }, out SecurityToken parsedToken);
+```
