@@ -11,7 +11,8 @@ To read more about Branca tokens, check out:
 
 ## Basic Usage
 
-The simplest way to create a Branca token is to use the basic usage style. This allows you to use any payload and decrypt the token without any other validation.
+The simplest way to create a Branca token is to use the basic usage style.
+This allows you to use any payload and decrypt the token without any other validation.
 
 ### Token Creation
 
@@ -35,9 +36,13 @@ BrancaToken decryptToken = handler.DecryptToken(token, key);
 
 ## JWT Style Usage
 
+To have Branca replace JWTs, while still keeping the same format as a JWT payload, you can continue to use the `SecurityTokenDescriptor`.
+
+### Token Creation
+
 ```
+var key = Convert.FromBase64String("SOtPXZGVht/Lhl13HDa7tIzWAUg7QaHEgz6XE/6f0ME=");
 var handler = new BrancaTokenHandler();
-var key = Encoding.UTF8.GetBytes("supersecretkeyyoushouldnotcommit");
 
 string token = handler.CreateToken(new SecurityTokenDescriptor
 {
@@ -51,7 +56,12 @@ string token = handler.CreateToken(new SecurityTokenDescriptor
 });
 ```
 
+### Token Validation
+
 ```
+var key = Convert.FromBase64String("SOtPXZGVht/Lhl13HDa7tIzWAUg7QaHEgz6XE/6f0ME=");
+var handler = new BrancaTokenHandler();
+
 ClaimsPrincipal principal = handler.ValidateToken(
     token,
     new TokenValidationParameters
