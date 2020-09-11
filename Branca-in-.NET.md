@@ -24,7 +24,7 @@ string token = handler.CreateToken("Hello, world!", key);
 
 Overloads exist for passing in the timestamp as a `uint` or a `DateTimeOffset`.
 
-### Token Creation
+### Token Decryption
 
 ```
 var key = Convert.FromBase64String("SOtPXZGVht/Lhl13HDa7tIzWAUg7QaHEgz6XE/6f0ME=");
